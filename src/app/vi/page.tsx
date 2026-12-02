@@ -1,4 +1,4 @@
-import { HomePage } from "@/components/pages/HomePage";
+import { EditorialHome } from "@/components/EditorialHome";
 import { content } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -10,5 +10,5 @@ export const metadata = pageMetadata(
   true,
 );
 export default function Page() {
-  return <HomePage locale="vi" />;
+  return <EditorialHome locale="vi" />;
 }

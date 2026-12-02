@@ -25,7 +25,11 @@ export function Navigation({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     const update = () =>
-      setHash(window.location.hash === "#waitlist" ? "#waitlist" : "");
+      setHash(
+        ["#waitlist", "#how-it-works"].includes(window.location.hash)
+          ? window.location.hash
+          : "",
+      );
     update();
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
@@ -87,7 +91,9 @@ export function Navigation({ locale }: { locale: Locale }) {
     links[(index + direction + links.length) % links.length]?.focus();
   }
 
-  if (locale === "en" && pathname === "/") return <EditorialHeader />;
+  if (plainPath === "/") {
+    return <EditorialHeader locale={locale} languageHref={languageHref} />;
+  }
 
   return (
     <header className="site-header integrated-header">

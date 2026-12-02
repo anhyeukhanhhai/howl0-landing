@@ -22,6 +22,7 @@ export async function GET(
   const allowed = new Set([
     home,
     `${home}#waitlist`,
+    `${home}#how-it-works`,
     ...subpages.map((path) => (locale === "vi" ? `/vi${path}` : path)),
   ]);
   const destination = requested && allowed.has(requested) ? requested : home;

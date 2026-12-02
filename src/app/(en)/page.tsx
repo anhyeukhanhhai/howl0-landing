@@ -10,5 +10,5 @@ export const metadata = pageMetadata(
 );
 
 export default function Page() {
-  return <EditorialHome />;
+  return <EditorialHome locale="en" />;
 }
